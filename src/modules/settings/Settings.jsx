@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../components/ui/Modal';
 import { Field, Segmented, Switch } from '../../components/ui/Field';
 import { formatInvoiceNo } from '../../utils/billing';
 import { inr, num, pluralize } from '../../utils/format';
+import { removeStore } from '../../utils/storage';
 
 const GSTIN_RE = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
@@ -155,7 +156,7 @@ export default function Settings() {
           confirmLabel="Reset data"
           danger
           onClose={() => setReset(false)}
-          onConfirm={() => { actions.resetDemo(); sessionStorage.removeItem('medora:draft'); setReset(false); toast.success('Demo data reset'); setTimeout(() => window.location.reload(), 300); }}
+          onConfirm={() => { actions.resetDemo(); removeStore('medora:draft', 'session'); setReset(false); toast.success('Demo data reset'); setTimeout(() => window.location.reload(), 300); }}
         />
       )}
     </div>

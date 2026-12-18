@@ -6,12 +6,13 @@ import { DEFAULT_SETTINGS, generateDemoData, uid } from './mockData';
 import { billTotals, formatInvoiceNo } from '../utils/billing';
 import { daysToExpiry, requiresRx } from '../utils/inventory';
 import { round2 } from '../utils/format';
+import { readStore } from '../utils/storage';
 
 const STORAGE_KEY = 'medora:data:v1';
 
 function load() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStore(STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
       if (data?.version === 1) return { ...data, settings: { ...DEFAULT_SETTINGS, ...data.settings } };

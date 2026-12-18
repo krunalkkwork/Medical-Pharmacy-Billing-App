@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { readStore, writeStore } from '../utils/storage';
 
 const KEY = 'medora:theme';
 
 function initial() {
-  const saved = localStorage.getItem(KEY);
+  const saved = readStore(KEY);
   if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
   return 'system';
 }
@@ -33,7 +34,7 @@ export function useTheme() {
 
   const set = useCallback((m) => {
     setMode(m);
-    localStorage.setItem(KEY, m);
+    writeStore(KEY, m);
     window.dispatchEvent(new CustomEvent('medora-theme', { detail: m }));
   }, []);
   const toggle = useCallback(() => set(resolved === 'dark' ? 'light' : 'dark'), [resolved, set]);

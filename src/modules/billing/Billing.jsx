@@ -16,6 +16,7 @@ import { PatientPicker } from './PatientPicker';
 import { BatchPicker, MedicineSearch, cartUsage } from './MedicineSearch';
 import { BillDetails } from './Invoice';
 import { PatientFormModal } from '../patients/PatientForm';
+import { readStore, writeStore } from '../../utils/storage';
 
 const DRAFT_KEY = 'medora:draft';
 const PAY_ICONS = { cash: Banknote, upi: Smartphone, debit: CreditCard, credit: CreditCard, other: Wallet };
@@ -23,7 +24,7 @@ const emptyDraft = (disc = 0) => ({ patient: null, lines: [], extraDiscountPct: 
 
 function loadDraft(disc) {
   try {
-    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+    const d = JSON.parse(readStore(DRAFT_KEY, 'session'));
     if (d && Array.isArray(d.lines)) return { ...emptyDraft(disc), ...d };
   } catch { /* ignore */ }
   return emptyDraft(disc);
@@ -91,7 +92,7 @@ export default function Billing({ go, route }) {
   const tenderRef = useRef(null);
 
   useEffect(() => {
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    writeStore(DRAFT_KEY, JSON.stringify(draft), 'session');
   }, [draft]);
   useEffect(() => {
     setTimeout(() => searchRef.current?.focus(), 50);

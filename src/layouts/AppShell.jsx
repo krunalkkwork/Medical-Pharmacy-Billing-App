@@ -10,6 +10,7 @@ import { modKey, useHotkeys } from '../hooks/useHotkeys';
 import { Kbd } from '../components/ui/Field';
 import { cx, fmtExpiry, fmtMobile, initials, inr } from '../utils/format';
 import { searchMedicines, sellableQty } from '../utils/inventory';
+import { readStore, writeStore } from '../utils/storage';
 
 function Sidebar({ route, go, collapsed, setCollapsed, alerts, onNavigate }) {
   const { state } = useStore();
@@ -241,14 +242,14 @@ function CommandPalette({ onClose, go }) {
 
 export function AppShell({ route, go, theme, children }) {
   const alerts = useAlerts();
-  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('medora:sidebar') === 'collapsed');
+  const [collapsed, setCollapsed] = useState(() => readStore('medora:sidebar') === 'collapsed');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [palette, setPalette] = useState(false);
   const [notif, setNotif] = useState(false);
   const [profile, setProfile] = useState(false);
   const { state } = useStore();
 
-  useEffect(() => localStorage.setItem('medora:sidebar', collapsed ? 'collapsed' : 'open'), [collapsed]);
+  useEffect(() => { writeStore('medora:sidebar', collapsed ? 'collapsed' : 'open'); }, [collapsed]);
   useEffect(() => setMobileOpen(false), [route.page]);
 
   useHotkeys({
