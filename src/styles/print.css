@@ -1,0 +1,12 @@
+/* The print layer stays hidden on screen. When printing, only it is shown. */
+.print-area { display: none; }
+
+@media print {
+  @page { size: A5; margin: 10mm; }
+  html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  body > *:not(.print-area) { display: none !important; }
+  .print-area { display: block !important; }
+  .print-area .invoice { font-size: 10.5px; }
+  .print-area .invoice-table tr { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

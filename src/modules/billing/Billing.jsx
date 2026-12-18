@@ -19,14 +19,14 @@ import { PatientFormModal } from '../patients/PatientForm';
 
 const DRAFT_KEY = 'medora:draft';
 const PAY_ICONS = { cash: Banknote, upi: Smartphone, debit: CreditCard, credit: CreditCard, other: Wallet };
-const emptyDraft = () => ({ patient: null, lines: [], extraDiscountPct: 0, payment: { method: 'upi', reference: '', tendered: '', note: '' }, rx: { verified: false, doctor: '', regNo: '', rxDate: isoDate(new Date()), notes: '' } });
+const emptyDraft = (disc = 0) => ({ patient: null, lines: [], extraDiscountPct: disc, payment: { method: 'upi', reference: '', tendered: '', note: '' }, rx: { verified: false, doctor: '', regNo: '', rxDate: isoDate(new Date()), notes: '' } });
 
-function loadDraft() {
+function loadDraft(disc) {
   try {
     const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
-    if (d && Array.isArray(d.lines)) return { ...emptyDraft(), ...d };
+    if (d && Array.isArray(d.lines)) return { ...emptyDraft(disc), ...d };
   } catch { /* ignore */ }
-  return emptyDraft();
+  return emptyDraft(disc);
 }
 
 let keySeq = 0;
@@ -74,7 +74,7 @@ export default function Billing({ go, route }) {
   const { state, actions } = useStore();
   const toast = useToast();
   const [draft, setDraft] = useState(() => {
-    const d = loadDraft();
+    const d = loadDraft(Number(state.settings.defaultDiscountPct) || 0);
     const pid = route?.query.get('patient');
     const p = pid && state.patients.find((x) => x.id === pid);
     return p ? { ...d, patient: p } : d;
@@ -203,7 +203,7 @@ export default function Billing({ go, route }) {
       return;
     }
     setDone(res.bill);
-    setDraft(emptyDraft());
+    setDraft(emptyDraft(Number(state.settings.defaultDiscountPct) || 0));
   };
 
   const newBill = () => {
@@ -573,7 +573,7 @@ export default function Billing({ go, route }) {
           confirmLabel="Clear bill"
           danger
           onClose={() => setConfirmClear(false)}
-          onConfirm={() => { setDraft(emptyDraft()); setConfirmClear(false); searchRef.current?.focus(); }}
+          onConfirm={() => { setDraft(emptyDraft(Number(state.settings.defaultDiscountPct) || 0)); setConfirmClear(false); searchRef.current?.focus(); }}
         />
       )}
       {done && <BillDetails bill={done} success go={go} onClose={newBill} />}

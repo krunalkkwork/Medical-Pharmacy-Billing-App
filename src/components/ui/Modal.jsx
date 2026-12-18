@@ -23,7 +23,8 @@ function useFocusTrap(ref) {
     if (!el) return undefined;
     const prev = document.activeElement;
     const first = el.querySelector('[data-autofocus]') || el.querySelector('input:not([disabled]), select, textarea, button:not([disabled])');
-    setTimeout(() => first?.focus(), 30);
+    // Don't steal focus if the user already clicked into the dialog.
+    const t = setTimeout(() => { if (!el.contains(document.activeElement)) first?.focus(); }, 30);
     const h = (e) => {
       if (e.key !== 'Tab') return;
       const nodes = [...el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
@@ -35,6 +36,7 @@ function useFocusTrap(ref) {
     };
     el.addEventListener('keydown', h);
     return () => {
+      clearTimeout(t);
       el.removeEventListener('keydown', h);
       prev?.focus?.();
     };

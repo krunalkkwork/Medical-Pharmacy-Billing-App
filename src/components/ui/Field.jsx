@@ -1,22 +1,49 @@
+import { Children, cloneElement, isValidElement, useId } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { cx } from '../../utils/format';
 
+const CONTROLS = new Set(['input', 'select', 'textarea']);
+
+/** Links the label to its control so screen readers and clicks work, and
+ *  points the control at its hint or error text. */
 export function Field({ label, required, hint, error, children, className, htmlFor }) {
+  const auto = useId();
+  let id = htmlFor;
+  const msgId = `${auto}-msg`;
+  const only = Children.count(children) === 1 && isValidElement(children) ? children : null;
+  if (only && CONTROLS.has(only.type)) {
+    id = only.props.id || htmlFor || auto;
+    children = cloneElement(only, {
+      id,
+      'aria-invalid': error ? true : only.props['aria-invalid'],
+      'aria-describedby': error || hint ? msgId : only.props['aria-describedby'],
+    });
+  } else if (only && !id) {
+    // A wrapped control (e.g. an input inside .input-wrap): link the first one.
+    let linked = false;
+    const kids = Children.map(only.props.children, (c) => {
+      if (linked || !isValidElement(c) || !CONTROLS.has(c.type)) return c;
+      linked = true;
+      id = c.props.id || auto;
+      return cloneElement(c, { id, 'aria-invalid': error ? true : c.props['aria-invalid'], 'aria-describedby': error || hint ? msgId : c.props['aria-describedby'] });
+    });
+    if (linked) children = cloneElement(only, {}, kids);
+  }
   return (
     <div className={cx('field', className)}>
       {label && (
-        <label className="field-label" htmlFor={htmlFor}>
+        <label className="field-label" htmlFor={id}>
           {label}
           {required && <span className="req" aria-hidden>*</span>}
         </label>
       )}
       {children}
       {error ? (
-        <div className="field-error" role="alert">
+        <div className="field-error" role="alert" id={msgId}>
           <AlertCircle /> {error}
         </div>
       ) : hint ? (
-        <div className="field-hint">{hint}</div>
+        <div className="field-hint" id={msgId}>{hint}</div>
       ) : null}
     </div>
   );

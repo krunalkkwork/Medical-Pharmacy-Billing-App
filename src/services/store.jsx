@@ -124,6 +124,15 @@ export function StoreProvider({ children }) {
     return () => clearTimeout(t);
   }, [state]);
 
+  // Save straight away if the tab is closed during the short write delay.
+  useEffect(() => {
+    const save = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ref.current)); } catch { /* ignore */ }
+    };
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, []);
+
   const actions = useMemo(
     () => ({
       addMedicine(data, firstBatch) {

@@ -192,7 +192,11 @@ export function ReceiveStockModal({ medicineId, onClose }) {
   const [medId, setMedId] = useState(medicineId || '');
   const [q, setQ] = useState('');
   const med = state.medicines.find((m) => m.id === medId);
-  const [b, setB] = useState(() => emptyBatch(med?.supplierId || state.suppliers[0]?.id || ''));
+  const [b, setB] = useState(() => {
+    const base = emptyBatch(med?.supplierId || state.suppliers[0]?.id || '');
+    const last = med ? [...med.batches].sort((a, c) => new Date(c.receivedAt) - new Date(a.receivedAt))[0] : null;
+    return last ? { ...base, mrp: last.mrp ?? '', sellingPrice: last.sellingPrice ?? '', purchasePrice: last.purchasePrice ?? '' } : base;
+  });
   const [errors, setErrors] = useState({});
   const results = useMemo(() => (q ? searchMedicines(state.medicines, q).slice(0, 6) : []), [q, state.medicines]);
   const setBF = (k) => (e) => setB((x) => ({ ...x, [k]: e.target.value, ...(k === 'mrp' && (!x.sellingPrice || x.sellingPrice === x.mrp) ? { sellingPrice: e.target.value } : {}) }));

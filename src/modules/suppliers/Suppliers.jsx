@@ -174,7 +174,7 @@ function SupplierForm({ initial, onClose }) {
   return (
     <Modal
       title={initial ? 'Edit supplier' : 'Add supplier'}
-      icon={Building2}
+      icon={<span className="modal-icon"><Building2 /></span>}
       onClose={onClose}
       footer={<><button className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" onClick={save}>{initial ? 'Save changes' : 'Add supplier'}</button></>}
     >
