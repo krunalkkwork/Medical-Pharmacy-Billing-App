@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Medora design tokens
+   One source of truth for colour, type, spacing, radius, shadow and motion.
+   Light and dark are tuned separately (not inverted): dark uses lifted
+   surfaces instead of shadows and a brighter, less saturated brand tint.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-2xs: 0.6875rem;  /* 11 — micro labels, kbd */
+  --text-xs: 0.75rem;     /* 12 — captions, table meta */
+  --text-sm: 0.8125rem;   /* 13 — body, tables */
+  --text-md: 0.875rem;    /* 14 — inputs, emphasised body */
+  --text-lg: 1rem;        /* 16 — section titles */
+  --text-xl: 1.25rem;     /* 20 — page titles */
+  --text-2xl: 1.625rem;   /* 26 — KPI figures */
+  --text-3xl: 2.125rem;   /* 34 — payable amount */
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.011em;
+  --tracking-tighter: -0.022em;
+  --tracking-caps: 0.06em;
+
+  --weight-regular: 420;
+  --weight-medium: 520;
+  --weight-semibold: 600;
+  --weight-bold: 680;
+
+  /* Spacing: 4px grid */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --sidebar-w: 236px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --control-h-sm: 28px;
+  --control-h: 34px;
+  --control-h-lg: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 280ms;
+
+  --z-sticky: 10;
+  --z-sidebar: 30;
+  --z-dropdown: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+}
+
+/* ---------- Light ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand: a calm clinical teal-green, deep enough for AA text on white */
+  --brand-50: #ecf8f5;
+  --brand-100: #d2efe8;
+  --brand-200: #a6dfd2;
+  --brand-500: #13917f;
+  --brand-600: #0b6e63;
+  --brand-700: #08584f;
+  --brand: var(--brand-600);
+  --brand-hover: var(--brand-700);
+  --brand-soft: var(--brand-50);
+  --brand-soft-strong: var(--brand-100);
+  --brand-fg: #ffffff;
+  --brand-text: #0a6157;
+
+  /* Secondary: ink indigo, used sparingly for links, focus and info */
+  --accent: #4f5bd5;
+  --accent-soft: #eef0fd;
+  --accent-text: #3f49b8;
+
+  /* Neutrals, slightly warm so white doesn't feel sterile */
+  --bg: #f6f6f4;
+  --bg-subtle: #efefec;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f9f9f8;
+  --surface-hover: #f3f3f1;
+  --surface-active: #ececea;
+  --overlay: rgba(23, 24, 22, 0.36);
+
+  --border: #e6e6e2;
+  --border-strong: #d6d6d1;
+  --border-subtle: #efefec;
+  --divider: #ededea;
+
+  --text: #191a18;
+  --text-secondary: #5a5c57;
+  --text-tertiary: #8a8c86;
+  --text-disabled: #b4b5b0;
+  --text-inverse: #ffffff;
+
+  /* Semantic */
+  --success: #15803d;
+  --success-soft: #eaf6ee;
+  --success-border: #c5e7d0;
+  --warning: #b45309;
+  --warning-soft: #fdf4e6;
+  --warning-border: #f4dcb4;
+  --danger: #c2261d;
+  --danger-soft: #fdeceb;
+  --danger-border: #f5c9c5;
+  --info: var(--accent);
+  --info-soft: var(--accent-soft);
+  --info-border: #d6dafa;
+
+  /* Charts */
+  --chart-1: #0b6e63;
+  --chart-2: #4f5bd5;
+  --chart-3: #d08a1a;
+  --chart-4: #a54ab5;
+  --chart-5: #8a8c86;
+  --chart-grid: #ececea;
+
+  --shadow-xs: 0 1px 1px rgba(20, 22, 18, 0.04);
+  --shadow-sm: 0 1px 2px rgba(20, 22, 18, 0.06), 0 0 0 1px rgba(20, 22, 18, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(20, 22, 18, 0.08), 0 2px 4px -2px rgba(20, 22, 18, 0.05);
+  --shadow-lg: 0 16px 40px -8px rgba(20, 22, 18, 0.16), 0 4px 12px -4px rgba(20, 22, 18, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(11, 110, 99, 0.22);
+  --shadow-focus-danger: 0 0 0 3px rgba(194, 38, 29, 0.18);
+}
+
+/* ---------- Dark ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-50: #0f2a26;
+  --brand-100: #133631;
+  --brand-200: #1d5249;
+  --brand-500: #2fbfa8;
+  --brand-600: #3cc9b2;
+  --brand-700: #63d6c3;
+  --brand: #34b8a2;
+  --brand-hover: #45c7b1;
+  --brand-soft: rgba(52, 184, 162, 0.12);
+  --brand-soft-strong: rgba(52, 184, 162, 0.2);
+  --brand-fg: #041a17;
+  --brand-text: #5fd3bf;
+
+  --accent: #8b95ff;
+  --accent-soft: rgba(139, 149, 255, 0.12);
+  --accent-text: #a3abff;
+
+  /* Lifted surfaces instead of shadows */
+  --bg: #0c0d0d;
+  --bg-subtle: #111313;
+  --surface: #151717;
+  --surface-raised: #1b1d1d;
+  --surface-sunken: #111312;
+  --surface-hover: #1f2222;
+  --surface-active: #262929;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --border: #252828;
+  --border-strong: #333737;
+  --border-subtle: #1e2121;
+  --divider: #222525;
+
+  --text: #ececea;
+  --text-secondary: #a3a6a3;
+  --text-tertiary: #737673;
+  --text-disabled: #4d504e;
+  --text-inverse: #0c0d0d;
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.1);
+  --success-border: rgba(74, 222, 128, 0.22);
+  --warning: #f5b54a;
+  --warning-soft: rgba(245, 181, 74, 0.1);
+  --warning-border: rgba(245, 181, 74, 0.24);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.1);
+  --danger-border: rgba(248, 113, 113, 0.26);
+  --info: var(--accent);
+  --info-soft: var(--accent-soft);
+  --info-border: rgba(139, 149, 255, 0.26);
+
+  --chart-1: #34b8a2;
+  --chart-2: #8b95ff;
+  --chart-3: #f0a945;
+  --chart-4: #d185de;
+  --chart-5: #737673;
+  --chart-grid: #222525;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-focus: 0 0 0 3px rgba(52, 184, 162, 0.3);
+  --shadow-focus-danger: 0 0 0 3px rgba(248, 113, 113, 0.25);
+}
